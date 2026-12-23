@@ -499,7 +499,7 @@ public abstract class AbstractOscalConverter {
         // Add assessment-for link to the subcontrol item this objective assesses
         List<CprtRelationship> assessment_for_relationships = cprtRoot.getRelationshipsByDestinationElementId(element.getGlobalIdentifier());
         for (CprtRelationship assessment_for_relationship : assessment_for_relationships) {
-            part.addLink(createLink("#" + assessment_for_relationship.source_element_identifier, "assessment-for"));
+            part.addLink(createLink("SP_800_171_" + assessment_for_relationship.source_element_identifier, "assessment-for"));
         }
 
         return part;
@@ -660,7 +660,7 @@ public abstract class AbstractOscalConverter {
     // Create a relative Link
     protected Link createLink(String identifier, String relationType) {
         Link link = new Link();
-        link.setHref(URI.create(identifier));
+        link.setHref(URI.create("#" + identifier));
         link.setRel(relationType);
 
         return link;
